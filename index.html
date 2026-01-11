@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Interview Journal 2025–2026</title>
+
+<style>
+body {
+    background: #0a0a0a;
+    color: #f2f2f2;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    text-shadow: 0 0 15px #ff00ff;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 15px;
+    vertical-align: top;
+}
+
+th {
+    background: #111;
+    color: #ffccff;
+}
+
+/* CLICKABLE TEXT */
+.clickable {
+    cursor: pointer;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.clickable:hover {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+/* IMAGES */
+.image-box {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.image-box img {
+    width: 200px;
+    border-radius: 15px;
+    animation: hueGlow 2s ease-in-out infinite alternate;
+}
+
+/* HUE + GLOW */
+@keyframes hueGlow {
+    0% {
+        filter: hue-rotate(0deg) drop-shadow(0 0 10px #ff00ff);
+    }
+    100% {
+        filter: hue-rotate(180deg) drop-shadow(0 0 25px #00ffff);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+<thead>
+<tr>
+    <th>Tanong</th>
+    <th>Sagot (Permanent Record)</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Paniniwala sa Relasyon</td>
+<td class="clickable">
+lahat ng tao galit sayo kasi sa kasunduan ng paniniwala o belief mo ayaw mo paniwalaan ang monogamy ay mas better kaysa polygamy ano gagawin mo 
+
+Ang sagot ko oo polygamy ang mas better natatakot ako balang araw kapag may bagong dumating sa buhay ng mga kaibigan kong mga babae 2 choices ang mangyayari iiwan nila tayo hanap tayo ng iba sobrang hirap kumplikado si third party patay na patay sa feelings ng mga ex natin. Nanlalaki na sila kaya ang best way isabatas na sa pulitika ang polygamy kung gusto mo isave ang mga relationships mo sa kanila. Masakit pero malaki ang impact sa first love ng isang tao kapag pumunta sila sa linya ng kabila na more than friends tapos na kami. Mambabae na kami habambuhay kung manlalalaki sila. Kasi kapag galit sila sa monogamy kasalanan nila yun polygamy law na tayo.
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="image-box">
+    <img src="https://picsum.photos/300/300?random=1">
+    <img src="https://picsum.photos/300/300?random=2">
+    <img src="https://picsum.photos/300/300?random=3">
+</div>
+
+<script>
+// VOICE SETUP
+let voices = [];
+
+function loadVoices() {
+    voices = speechSynthesis.getVoices();
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+
+// SPEAK FUNCTION
+function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "tl-PH";
+
+    // Prefer Tagalog male/female if available
+    const female = voices.find(v => v.lang === "tl-PH");
+    const male = voices.find(v => v.lang === "en-US");
+
+    utterance.voice = female || male || voices[0];
+    speechSynthesis.speak(utterance);
+}
+
+// CLICK TO SPEAK
+document.querySelectorAll('.clickable').forEach(el => {
+    el.addEventListener('click', () => {
+        speak(el.innerText);
+    });
+});
+</script>
+
+</body>
+</html>
